@@ -4,14 +4,14 @@ A neon arcade maze game developed using Python and Pygame. Navigate through the 
 
 ## Features
 
-- Keyboard-controlled, smooth grid-based movement
 - Four hunters with unique chasing behaviors
 - Power orbs that temporarily make enemies vulnerable
-- Bonus fruit and score combos for additional points
+- Keyboard-controlled, smooth grid-based movement
 - Progressive levels with increasing difficulty
 - Three lives per game
-- Automatic local high-score storage
+- Bonus fruit and score combos for additional points
 - Neon-style graphics rendered directly with Pygame
+- Automatic local high-score storage
 - No external image or sound assets needed
 
 ## Requirements

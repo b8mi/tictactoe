@@ -136,6 +136,7 @@ class TicApp:
         return False
 
 
+
 if __name__ == "__main__":
     window = tk.Tk()
     TicApp(window)

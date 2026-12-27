@@ -1,6 +1,6 @@
 import tkinter as tk
-
 BG, PANEL, BLUE, TEXT = "#101827", "#1e2c42", "#48c9ff", "#eff7ff"
+
 LINES = [
     (0, 1, 2), (3, 4, 5), (6, 7, 8),
     (0, 3, 6), (1, 4, 7), (2, 5, 8),

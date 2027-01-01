@@ -1,4 +1,5 @@
 import tkinter as tk
+
 BG, PANEL, BLUE, TEXT = "#101827", "#1e2c42", "#48c9ff", "#eff7ff"
 
 LINES = [
@@ -6,45 +7,6 @@ LINES = [
     (0, 3, 6), (1, 4, 7), (2, 5, 8),
     (0, 4, 8), (2, 4, 6)
 ]
-
-
-def winner(board):
-    for a, b, c in LINES:
-        if board[a] and board[a] == board[b] == board[c]:
-            return board[a]
-
-    return "Draw" if all(board) else None
-
-
-def minimax(board, computer_turn, depth=0, alpha=-100, beta=100):
-    result = winner(board)
-
-    if result:
-        return {"O": 10 - depth, "X": depth - 10, "Draw": 0}[result], None
-
-    best = -100 if computer_turn else 100
-    best_move = None
-
-    for index in range(9):
-        if board[index]:
-            continue
-
-        board[index] = "O" if computer_turn else "X"
-        score, _ = minimax(board, not computer_turn, depth + 1, alpha, beta)
-        board[index] = ""
-
-        if (computer_turn and score > best) or (not computer_turn and score < best):
-            best, best_move = score, index
-
-        if computer_turn:
-            alpha = max(alpha, best)
-        else:
-            beta = min(beta, best)
-
-        if alpha >= beta:
-            break
-
-    return best, best_move
 
 
 class TicApp:
@@ -135,6 +97,44 @@ class TicApp:
 
         return False
 
+
+def minimax(board, computer_turn, depth=0, alpha=-100, beta=100):
+    result = winner(board)
+
+    if result:
+        return {"O": 10 - depth, "X": depth - 10, "Draw": 0}[result], None
+
+    best = -100 if computer_turn else 100
+    best_move = None
+
+    for index in range(9):
+        if board[index]:
+            continue
+
+        board[index] = "O" if computer_turn else "X"
+        score, _ = minimax(board, not computer_turn, depth + 1, alpha, beta)
+        board[index] = ""
+
+        if (computer_turn and score > best) or (not computer_turn and score < best):
+            best, best_move = score, index
+
+        if computer_turn:
+            alpha = max(alpha, best)
+        else:
+            beta = min(beta, best)
+
+        if alpha >= beta:
+            break
+
+    return best, best_move
+
+
+def winner(board):
+    for a, b, c in LINES:
+        if board[a] and board[a] == board[b] == board[c]:
+            return board[a]
+
+    return "Draw" if all(board) else None
 
 
 if __name__ == "__main__":
